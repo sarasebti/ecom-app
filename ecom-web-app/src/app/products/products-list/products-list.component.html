@@ -1,0 +1,63 @@
+<div class="mt-4">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="h4 mb-0 text-primary">Liste des produits</h2>
+  </div>
+
+  <div *ngIf="error" class="alert alert-danger d-flex align-items-center" role="alert">
+    <i class="bi bi-exclamation-triangle-fill me-2"></i>
+    <div>{{ error }}</div>
+  </div>
+
+  <div class="d-flex justify-content-center my-4" *ngIf="loading">
+    <div class="spinner-border text-primary" role="status">
+      <span class="visually-hidden">Chargement...</span>
+    </div>
+  </div>
+
+  <div class="card shadow-sm border-0" *ngIf="!loading">
+    <div class="card-body p-0">
+      <div class="table-responsive">
+        <table class="table table-hover align-middle mb-0">
+          <thead class="table-primary">
+            <tr>
+              <th scope="col">#</th>
+              <th scope="col">Nom</th>
+              <th scope="col">Prix</th>
+              <th scope="col">Quantité</th>
+              <th scope="col" class="text-end">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let p of products; index as i" class="product-row">
+              <td>{{ getDisplayId(i) }}</td>
+              <td>{{ p.name }}</td>
+              <td>{{ p.price | currency:'EUR' }}</td>
+              <td>
+                <span class="badge" [ngClass]="{
+                    'bg-success': p.quantity > 10,
+                    'bg-warning text-dark': p.quantity <= 10 && p.quantity > 0,
+                    'bg-danger': p.quantity === 0
+                  }">
+                  {{ p.quantity }}
+                </span>
+              </td>
+              <td class="text-end">
+                <button class="btn btn-sm btn-outline-primary" (click)="viewDetails(p, i)">
+                  Voir détails
+                </button>
+                <button class="btn btn-sm btn-success ms-2" (click)="addToCart(p)">
+                  Add to Cart
+                </button>
+              </td>
+            </tr>
+            <tr *ngIf="products.length === 0">
+              <td colspan="5" class="text-center text-muted py-3">
+                Aucun produit trouvé.
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>

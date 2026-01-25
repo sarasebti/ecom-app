@@ -1,0 +1,53 @@
+<!-- Configuration Lombok pour les microservices -->
+<!-- 
+  IMPORTANT: Pour que Lombok fonctionne correctement avec @Builder et autres annotations,
+  vous devez configurer Lombok comme suit dans votre pom.xml:
+-->
+
+<!-- 1. Dépendance Lombok (dans la section <dependencies>) -->
+<dependency>
+    <groupId>org.projectlombok</groupId>
+    <artifactId>lombok</artifactId>
+    <version>1.18.34</version>
+    <scope>provided</scope>
+</dependency>
+
+<!-- 2. Configuration du plugin maven-compiler (dans la section <build><plugins>) -->
+<plugin>
+    <groupId>org.apache.maven.plugins</groupId>
+    <artifactId>maven-compiler-plugin</artifactId>
+    <configuration>
+        <annotationProcessorPaths>
+            <path>
+                <groupId>org.projectlombok</groupId>
+                <artifactId>lombok</artifactId>
+                <version>1.18.34</version>
+            </path>
+        </annotationProcessorPaths>
+    </configuration>
+</plugin>
+
+<!-- 3. Configuration du plugin spring-boot-maven-plugin -->
+<plugin>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-maven-plugin</artifactId>
+    <configuration>
+        <excludes>
+            <exclude>
+                <groupId>org.projectlombok</groupId>
+                <artifactId>lombok</artifactId>
+            </exclude>
+        </excludes>
+    </configuration>
+</plugin>
+
+<!-- 
+  NOTE: Assurez-vous que:
+  - La version de Lombok est spécifiée dans la dépendance ET dans annotationProcessorPaths
+  - Le scope est "provided" et non "optional"
+  - Les annotations Lombok (@Builder, @Getter, @Setter, etc.) sont dans le bon ordre
+-->
+
+
+
+

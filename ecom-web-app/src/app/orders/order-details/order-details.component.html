@@ -1,0 +1,40 @@
+<div class="container mt-5" *ngIf="orderDetails">
+    <div class="card">
+        <div class="card-header">
+            <h3>Bill Details: #{{orderDetails.bill.id}}</h3>
+        </div>
+        <div class="card-body">
+            <ul class="list-group mb-3">
+                <li class="list-group-item"><strong>Date:</strong> {{orderDetails.bill.billingDate | date:'medium'}}
+                </li>
+                <li class="list-group-item"><strong>Customer ID:</strong> {{orderDetails.bill.customerId}}</li>
+                <li class="list-group-item" *ngIf="orderDetails.customer">
+                    <strong>Customer Name:</strong> {{orderDetails.customer.name}} <br>
+                    <strong>Email:</strong> {{orderDetails.customer.email}}
+                </li>
+            </ul>
+
+            <h4>Products</h4>
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th>Product ID</th>
+                        <th>Product Name</th>
+                        <th>Price</th>
+                        <th>Quantity</th>
+                        <th>Total</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr *ngFor="let pi of orderDetails.productItems">
+                        <td>{{pi.id}}</td>
+                        <td>{{pi.productName || 'N/A'}}</td>
+                        <td>{{pi.price | number:'1.2-2'}}</td>
+                        <td>{{pi.quantity}}</td>
+                        <td>{{pi.price * pi.quantity | number:'1.2-2'}}</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
